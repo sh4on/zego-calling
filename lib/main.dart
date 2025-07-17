@@ -26,16 +26,25 @@ class HomePage extends StatelessWidget {
       body: Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Row(
+          child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Expanded(
-                child: TextFormField(
-                  controller: callIDTextCtrl,
-                  decoration:
-                      const InputDecoration(labelText: "start a call by id"),
-                ),
+              Column(
+                spacing: 8.0,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextFormField(
+                    controller: callIDTextCtrl,
+                    decoration:
+                        const InputDecoration(labelText: "Write here a id"),
+                  ),
+                  TextFormField(
+                    controller: userNameTextCtrl,
+                    decoration:
+                        const InputDecoration(labelText: "And your username"),
+                  ),
+                ],
               ),
               ElevatedButton(
                 onPressed: () {
@@ -44,7 +53,7 @@ class HomePage extends StatelessWidget {
                     MaterialPageRoute(builder: (context) {
                       return OneToOneVideoCall(
                         callID: callIDTextCtrl.text,
-                        userName: '',
+                        userName: userNameTextCtrl.text,
                       );
                     }),
                   );
